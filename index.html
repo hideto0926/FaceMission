@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FaceMission - 顔と指で進むスパイ・アクション</title>
+<meta name="description" content="画面にさわらない。顔を左右に動かして隠れ、ピースサインを前に倒して走り抜ける。振り子の刃、回る円盤、落ちる天井。全10面を突破してダイヤを手に入れろ。">
+<meta property="og:title" content="FaceMission">
+<meta property="og:description" content="顔と指で遊ぶ、新感覚のスパイ・アクション。">
+<meta property="og:image" content="https://hideto0926.github.io/FaceMission/assets/og_ja.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<style>
+  :root{
+    --bg:#05070f; --panel:#0c1222; --ink:#e8f1ff; --dim:#8a9bbb;
+    --cyan:#2fd3ff; --red:#ff4a3c; --green:#3dff8f; --gold:#ffc53d;
+    --display: "Avenir Next","Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);line-height:1.7;-webkit-font-smoothing:antialiased}
+  body:not(.en) .lang-en, body.en .lang-ja{display:none !important}
+  a{color:var(--cyan)}
+
+  .nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:18px;padding:12px max(18px,env(safe-area-inset-left));
+       background:linear-gradient(#05070fee,#05070f00)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+  .brand img{width:34px;height:34px;border-radius:9px}
+  .nav .link{color:var(--dim);text-decoration:none;font-size:14px;font-weight:700}
+  .nav .spacer{flex:1}
+  .langs{display:flex;background:#ffffff14;border-radius:999px;padding:3px}
+  .langs button{border:0;background:none;color:var(--dim);font:800 12px var(--display);padding:6px 11px;border-radius:999px;cursor:pointer;letter-spacing:.06em}
+  .langs button.active{background:var(--cyan);color:#001018}
+  @media (max-width:640px){.nav .link{display:none}}
+
+  .hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden}
+  #stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at center,#05070fb0 0%,#05070f66 60%,#05070fcc 100%);pointer-events:none}
+  .hero-copy{position:relative;z-index:2;text-align:center;padding:110px 22px 60px;max-width:760px}
+  .badge{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--red);
+         border:1px solid #ff4a3c66;border-radius:999px;padding:5px 12px;background:#ff4a3c14}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.1s infinite}
+  @keyframes blink{50%{opacity:.2}}
+  h1{font-size:clamp(44px,9vw,96px);line-height:1.02;margin:18px 0 6px;font-weight:900;letter-spacing:.04em;
+     color:#fff;text-shadow:0 0 28px #2fd3ff99,0 0 2px #2fd3ff}
+  .tag{font-size:clamp(18px,3.4vw,26px);font-weight:800;margin:0 0 14px}
+  .lead{color:#c5d3ea;font-size:16px;margin:0 auto 28px;max-width:560px}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .appstore{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#000;text-decoration:none;padding:10px 20px;border-radius:14px;font-weight:800}
+  .appstore svg{width:26px;height:26px}
+  .appstore small{display:block;font-size:11px;font-weight:600;line-height:1.1}
+  .appstore strong{display:block;font-size:19px;line-height:1.1}
+  .appstore.soon{background:#ffffff1a;color:var(--ink);border:1px solid #ffffff33;pointer-events:none}
+  .ghost{display:inline-flex;align-items:center;padding:12px 20px;border-radius:14px;border:1px solid #2fd3ff66;color:var(--cyan);text-decoration:none;font-weight:800}
+  .facts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px;font-size:13px;color:var(--dim)}
+  .facts span{border:1px solid #ffffff22;border-radius:999px;padding:4px 12px}
+
+  section{padding:90px 22px}
+  .wrap{max-width:1120px;margin:0 auto}
+  h2{font-size:clamp(28px,5vw,44px);margin:0 0 8px;font-weight:900;letter-spacing:.02em}
+  .sub{color:var(--dim);margin:0 0 36px}
+  .eyebrow{color:var(--cyan);font-weight:900;font-size:12px;letter-spacing:.2em}
+
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .step{background:var(--panel);border:1px solid #ffffff12;border-radius:22px;padding:24px}
+  .step .n{font-size:13px;font-weight:900;color:var(--cyan);letter-spacing:.14em}
+  .step h3{margin:6px 0 6px;font-size:21px}
+  .step p{margin:0;color:#b9c7de;font-size:15px}
+  .step .ico{font-size:34px;line-height:1;margin-bottom:8px}
+
+  .shots .rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 20px}
+  .shots img{height:min(68vh,620px);border-radius:26px;scroll-snap-align:center;box-shadow:0 18px 50px #000a}
+
+  .traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .trap{position:relative;background:var(--panel);border-radius:20px;padding:22px 22px 20px;border:1px solid #ffffff12;overflow:hidden}
+  .trap::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c)}
+  .trap h3{margin:0 0 4px;font-size:19px}
+  .trap p{margin:0;color:#b9c7de;font-size:14.5px}
+
+  .goal{text-align:center;background:radial-gradient(ellipse at center,#bfe9ff22,#05070f 70%)}
+  .goal .gem{font-size:72px;filter:drop-shadow(0 0 24px #7fd8ff)}
+  .boards{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  .board{background:var(--panel);border:1px solid #ffffff14;border-radius:18px;padding:16px 24px;min-width:220px}
+  .board b{display:block;font-size:20px}
+  .board span{color:var(--dim);font-size:13px}
+
+  .privacy-box{background:var(--panel);border:1px solid #3dff8f44;border-radius:22px;padding:26px;max-width:760px;margin:0 auto}
+  .privacy-box h3{margin:0 0 8px;color:var(--green)}
+  .privacy-box p{margin:0;color:#c5d3ea}
+
+  footer{padding:40px 22px 60px;text-align:center;color:var(--dim);font-size:13px;border-top:1px solid #ffffff10}
+  footer a{color:var(--dim);margin:0 10px}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.badge i{animation:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/icon.png" alt="">FACE MISSION</a>
+  <span class="spacer"></span>
+  <a class="link" href="#how"><span class="lang-ja">遊び方</span><span class="lang-en">How to play</span></a>
+  <a class="link" href="#shots"><span class="lang-ja">スクリーンショット</span><span class="lang-en">Screenshots</span></a>
+  <a class="link" href="#traps"><span class="lang-ja">罠</span><span class="lang-en">Traps</span></a>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="ja">日本語</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <span class="badge"><i></i><span class="lang-ja">ミッション開始</span><span class="lang-en">MISSION START</span></span>
+      <h1>FACE<br>MISSION</h1>
+      <p class="tag"><span class="lang-ja">顔をそらして隠れ、ピースを倒して突き進め。</span><span class="lang-en">Lean to hide. Flick to run.</span></p>
+      <p class="lead">
+        <span class="lang-ja">画面にはさわらない。フロントカメラが顔と手の動きを読み取る、新感覚のスパイ・アクション。振り子の刃、回る円盤、落ちる天井。全10面の先にダイヤが待っている。</span>
+        <span class="lang-en">Never touch the screen. The front camera reads your face and hand in this new kind of spy action game. Swinging blades, spinning discs, crushing ceilings. A diamond waits beyond 10 stages.</span>
+      </p>
+      <div class="cta">
+        <a class="appstore soon" data-store href="#" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.2-.9-1.7 0-3.2 1-4.1 2.4-1.8 3-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-4.1zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+          <span><small class="lang-ja">App Store で</small><small class="lang-en">Coming soon to the</small><strong class="lang-ja">近日公開</strong><strong class="lang-en">App Store</strong></span>
+        </a>
+        <a class="ghost" href="#how"><span class="lang-ja">遊び方を見る ↓</span><span class="lang-en">How it works ↓</span></a>
+      </div>
+      <div class="facts">
+        <span class="lang-ja">無料</span><span class="lang-en">Free</span>
+        <span class="lang-ja">全10面</span><span class="lang-en">10 stages</span>
+        <span class="lang-ja">Game Center 対応</span><span class="lang-en">Game Center</span>
+        <span class="lang-ja">カメラ映像は端末内だけ</span><span class="lang-en">Camera stays on device</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="eyebrow">HOW TO PLAY</div>
+      <h2 class="reveal"><span class="lang-ja">操作は、顔と指だけ。</span><span class="lang-en">Just your face and fingers.</span></h2>
+      <p class="sub reveal"><span class="lang-ja">隠れる。覗く。タイミングを計る。そして、GO。</span><span class="lang-en">Hide. Peek. Time it. Then GO.</span></p>
+      <div class="how">
+        <div class="step reveal"><div class="ico">↔</div><div class="n">01</div>
+          <h3><span class="lang-ja">顔を左右に</span><span class="lang-en">Lean your face</span></h3>
+          <p><span class="lang-ja">顔を左右に動かすと、通路の脇の隙間に隠れたり、そっと覗いたり。走る側もここで選びます。</span><span class="lang-en">Move your face left or right to duck into a side gap or peek out. It also picks which side you run on.</span></p></div>
+        <div class="step reveal"><div class="ico">✌</div><div class="n">02</div>
+          <h3><span class="lang-ja">ピースを立てて</span><span class="lang-en">Raise a peace sign</span></h3>
+          <p><span class="lang-ja">人差し指と中指を立てて準備。画面には骨格から描いた手の形が出るので、認識されているか一目でわかります。</span><span class="lang-en">Raise your index and middle fingers. A hand shape drawn from the detected skeleton shows that you are being tracked.</span></p></div>
+        <div class="step reveal"><div class="ico">➜</div><div class="n">03</div>
+          <h3><span class="lang-ja">前に倒して GO</span><span class="lang-en">Flick forward to GO</span></h3>
+          <p><span class="lang-ja">2本の指を前に倒すと、次の区画まで一気に走ります。罠が切れたその一瞬を狙って。</span><span class="lang-en">Tip the two fingers forward to dash to the next section. Aim for the moment the trap opens up.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shots" id="shots">
+    <div class="wrap">
+      <div class="eyebrow">SCREENSHOTS</div>
+      <h2 class="reveal"><span class="lang-ja">罠だらけの一本道。</span><span class="lang-en">One corridor. Full of traps.</span></h2>
+      <p class="sub reveal"><span class="lang-ja">面が進むほど仕掛けが組み合わさり、上り坂や下り坂も現れます。</span><span class="lang-en">Traps combine as you advance, with slopes rising and falling along the way.</span></p>
+      <div class="rail lang-ja">
+        <img src="assets/shots/ja_01_menu.jpg" alt="メニュー画面" loading="lazy">
+        <img src="assets/shots/ja_02_pend_b.jpg" alt="振り子の刃" loading="lazy">
+        <img src="assets/shots/ja_03_disc_b.jpg" alt="回る円盤" loading="lazy">
+        <img src="assets/shots/ja_04_crush_a.jpg" alt="落ちる天井" loading="lazy">
+        <img src="assets/shots/ja_05_ball_b.jpg" alt="転がる玉" loading="lazy">
+        <img src="assets/shots/ja_06_goal.jpg" alt="ゴールのダイヤ" loading="lazy">
+      </div>
+      <div class="rail lang-en">
+        <img src="assets/shots/en_01_menu.jpg" alt="Menu" loading="lazy">
+        <img src="assets/shots/en_02_pend_b.jpg" alt="Swinging blade" loading="lazy">
+        <img src="assets/shots/en_03_disc_b.jpg" alt="Spinning disc" loading="lazy">
+        <img src="assets/shots/en_04_crush_a.jpg" alt="Crushing ceiling" loading="lazy">
+        <img src="assets/shots/en_05_ball_b.jpg" alt="Rolling ball" loading="lazy">
+        <img src="assets/shots/en_06_goal.jpg" alt="Diamond at the goal" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="traps">
+    <div class="wrap">
+      <div class="eyebrow">TRAPS</div>
+      <h2 class="reveal"><span class="lang-ja">見きわめて、くぐり抜けろ。</span><span class="lang-en">Read it. Then slip through.</span></h2>
+      <p class="sub reveal"><span class="lang-ja">どの罠も、動く前に少しだけ様子が見えます。タイミングは毎回ちがいます。</span><span class="lang-en">Every trap gives a small tell before it moves. The timing is never the same.</span></p>
+      <div class="traps">
+        <div class="trap reveal" style="--c:var(--red)"><h3><span class="lang-ja">振り子の刃</span><span class="lang-en">Pendulum blades</span></h3>
+          <p><span class="lang-ja">画面からはみ出すほど巨大な両刃。反対側へ振れた瞬間が勝負。</span><span class="lang-en">Double-edged and huge enough to swing off screen. Go when it swings away.</span></p></div>
+        <div class="trap reveal" style="--c:var(--green)"><h3><span class="lang-ja">回る円盤</span><span class="lang-en">Spinning disc</span></h3>
+          <p><span class="lang-ja">通路をふさぐ円盤の穴が、自分の位置に来た時だけ通れる。</span><span class="lang-en">It blocks the corridor. Pass only when an opening lines up with you.</span></p></div>
+        <div class="trap reveal" style="--c:var(--gold)"><h3><span class="lang-ja">落ちる天井</span><span class="lang-en">Crushing ceiling</span></h3>
+          <p><span class="lang-ja">揺れて赤く光ったら合図。上がった直後に駆け抜けろ。</span><span class="lang-en">It shakes and flashes red before it drops. Dash right after it rises.</span></p></div>
+        <div class="trap reveal" style="--c:#ff8a3d"><h3><span class="lang-ja">開く床</span><span class="lang-en">Trapdoors</span></h3>
+          <p><span class="lang-ja">点滅したらもうすぐ開く。閉じている間に渡りきれ。</span><span class="lang-en">A blink means it is about to open. Cross while it is shut.</span></p></div>
+        <div class="trap reveal" style="--c:#ff78dc"><h3><span class="lang-ja">転がる玉</span><span class="lang-en">Rolling balls</span></h3>
+          <p><span class="lang-ja">隙間に隠れてやり過ごす。顔を少し戻して通路を覗いて。</span><span class="lang-en">Hide in a gap and let it pass. Lean back a little to peek.</span></p></div>
+        <div class="trap reveal" style="--c:var(--cyan)"><h3><span class="lang-ja">浅い隙間</span><span class="lang-en">Shallow gaps</span></h3>
+          <p><span class="lang-ja">片方の隙間は浅くて隠れきれない。よく見て深い側へ。</span><span class="lang-en">One side is too shallow to hide in. Look closely and pick the deep one.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="goal">
+    <div class="wrap">
+      <div class="gem" aria-hidden="true">💎</div>
+      <h2 class="reveal"><span class="lang-ja">全10面の先に、ダイヤ。</span><span class="lang-en">A diamond beyond 10 stages.</span></h2>
+      <p class="sub reveal"><span class="lang-ja">Game Center の2つのランキングで、世界中のプレイヤーと競おう。</span><span class="lang-en">Compete with players worldwide on two Game Center leaderboards.</span></p>
+      <div class="boards">
+        <div class="board reveal"><b><span class="lang-ja">クリアタイム</span><span class="lang-en">Clear time</span></b><span class="lang-ja">ゴールまでの最速タイム</span><span class="lang-en">Fastest run to the goal</span></div>
+        <div class="board reveal"><b><span class="lang-ja">進んだ距離</span><span class="lang-en">Distance</span></b><span class="lang-ja">失敗するまでに進んだ距離</span><span class="lang-en">How far you got before being caught</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="privacy-box reveal">
+      <h3><span class="lang-ja">カメラの映像は、端末の中だけ</span><span class="lang-en">Your camera never leaves your device</span></h3>
+      <p><span class="lang-ja">カメラの映像は、顔と手の位置を認識するためだけに端末の中で使います。保存も送信もしません。画面にも映像は映らず、骨格から描いた手の形だけを表示します。</span>
+         <span class="lang-en">Camera images are used only on your device to detect the position of your face and hand. They are never saved or sent. The feed is not shown on screen; only a hand shape drawn from the skeleton is displayed.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div><a href="privacy.html"><span class="lang-ja">プライバシーポリシー</span><span class="lang-en">Privacy Policy</span></a>
+       <a href="https://hideto0926.github.io/"><span class="lang-ja">ほかのアプリ</span><span class="lang-en">More apps</span></a></div>
+  <p>© 2026 FaceMission</p>
+</footer>
+
+<script>
+  // 言語の切り替え（保存し、初回はブラウザの言語に合わせる）
+  (function(){
+    const saved = localStorage.getItem('fm-lang');
+    const lang = saved || ((navigator.language || 'ja').startsWith('ja') ? 'ja' : 'en');
+    function set(l){
+      document.body.classList.toggle('en', l === 'en');
+      document.documentElement.lang = l;
+      document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+      localStorage.setItem('fm-lang', l);
+    }
+    document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => set(b.dataset.lang)));
+    set(lang);
+    // 見えたら浮かび上がる
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  })();
+</script>
+
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+<script type="module">
+  import * as THREE from 'three';
+  // ヒーローの背景：奥へ続く通路と、左右に揺れる両刃の振り子
+  const canvas = document.getElementById('stage');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: false});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x05070f);
+  scene.fog = new THREE.Fog(0x05070f, 8, 46);
+  const camera = new THREE.PerspectiveCamera(70, 1, 0.05, 120);
+  camera.position.set(0, 1.6, 2);
+
+  const H = 1.5, WALL = 3.4, LEN = 60;
+  const wallMat = new THREE.MeshStandardMaterial({color: 0x0d1424, roughness: .8, metalness: .3});
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(H * 2 + 2.6, .1, LEN), wallMat);
+  floor.position.set(0, -.05, -LEN / 2 + 4); scene.add(floor);
+  const ceil = floor.clone(); ceil.position.y = WALL; scene.add(ceil);
+
+  const cyan = new THREE.MeshBasicMaterial({color: 0x2fd3ff});
+  const orange = new THREE.MeshBasicMaterial({color: 0xff9d26});
+  const green = new THREE.MeshBasicMaterial({color: 0x3dff8f});
+  // 区画ごとの壁の柱・ネオンの線・隙間
+  for (let k = 0; k < 10; k++) {
+    const z = -k * 6;
+    for (const s of [-1, 1]) {
+      const pillar = new THREE.Mesh(new THREE.BoxGeometry(.3, WALL, 3.8), wallMat);
+      pillar.position.set(s * (H + .15), WALL / 2, z - 3); scene.add(pillar);
+      const back = new THREE.Mesh(new THREE.BoxGeometry(.2, WALL, 2.2), wallMat);
+      back.position.set(s * (H + 1.4), WALL / 2, z); scene.add(back);
+      const line = new THREE.Mesh(new THREE.BoxGeometry(.05, .05, 3.8), cyan);
+      line.position.set(s * (H - .02), WALL - .05, z - 3); scene.add(line);
+      const lamp = new THREE.Mesh(new THREE.BoxGeometry(.06, .16, 1.8), orange);
+      lamp.position.set(s * (H - .02), WALL - .35, z); scene.add(lamp);
+    }
+    const ceilLamp = new THREE.Mesh(new THREE.BoxGeometry(.5, .04, 2.4), new THREE.MeshBasicMaterial({color: 0x9fe6ff}));
+    ceilLamp.position.set(0, WALL - .03, z - 3); scene.add(ceilLamp);
+    const mark = new THREE.Mesh(new THREE.BoxGeometry(.18, .02, .8), green);
+    mark.position.set(0, .01, z - 3); scene.add(mark);
+  }
+  scene.add(new THREE.AmbientLight(0x5a6bb0, 1.1));
+  const camLight = new THREE.PointLight(0xcfe0ff, 30, 16); scene.add(camLight);
+
+  // 両刃の斧の形
+  function bladeShape(w) {
+    const p = new THREE.Shape();
+    p.moveTo(-.25, .25); p.lineTo(-w * .78, .85);
+    p.quadraticCurveTo(-w * 1.3, 0, -w * .78, -.85); p.lineTo(-.25, -.25);
+    p.lineTo(.25, -.25); p.lineTo(w * .78, -.85);
+    p.quadraticCurveTo(w * 1.3, 0, w * .78, .85); p.lineTo(.25, .25); p.closePath();
+    return p;
+  }
+  const steel = new THREE.MeshStandardMaterial({color: 0x8d97aa, metalness: .9, roughness: .3, emissive: 0x1a2233});
+  const edge = new THREE.LineBasicMaterial({color: 0xff4a3c});
+  const pendulums = [];
+  for (const [z, phase] of [[-7, 0], [-19, 1.9], [-31, 3.6]]) {
+    const pivot = new THREE.Group();
+    pivot.position.set(0, 1.15 + 13, z);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(.12, 13, .12), steel);
+    arm.position.y = -6.5; pivot.add(arm);
+    const g = new THREE.ExtrudeGeometry(bladeShape(1.35), {depth: .08, bevelEnabled: false});
+    g.translate(0, 0, -.04);
+    const blade = new THREE.Mesh(g, steel); blade.position.y = -13; pivot.add(blade);
+    const outline = new THREE.LineSegments(new THREE.EdgesGeometry(g), edge); outline.position.y = -13; pivot.add(outline);
+    scene.add(pivot); pendulums.push({pivot, phase});
+  }
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', resize); resize();
+
+  // ポインターで少し顔を動かしたように見せる
+  let lean = 0, leanTarget = 0;
+  addEventListener('pointermove', e => { leanTarget = (e.clientX / innerWidth - .5) * 1.6; });
+
+  const clock = new THREE.Clock();
+  let visible = true;
+  new IntersectionObserver(es => visible = es[0].isIntersecting).observe(canvas);
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!visible) return;
+    const t = reduce ? 0 : clock.getElapsedTime();
+    for (const p of pendulums) p.pivot.rotation.z = .27 * Math.sin(t * 2 * Math.PI / 3 + p.phase);
+    lean += (leanTarget - lean) * .05;
+    const z = 2 - ((t * 1.4) % 12);
+    camera.position.set(lean, 1.6 + Math.sin(t * 6) * .02, z);
+    camera.lookAt(lean * .3, 1.5, z - 10);
+    camLight.position.copy(camera.position);
+    renderer.render(scene, camera);
+  }
+  tick();
+</script>
+</body>
+</html>
