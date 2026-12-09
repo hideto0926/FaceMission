@@ -26,6 +26,10 @@
   <h2>カメラ</h2>
   <p>FaceMission は、フロントカメラの映像を使って、顔と手の位置を認識し、ゲームを操作します。認識はすべて端末の中で行い、カメラの映像や画像を保存したり、外部に送信したりすることはありません。画面にもカメラの映像は表示せず、手の骨格から描いた形だけを表示します。</p>
 
+  <h2>顔データ</h2>
+  <p>FaceMission は、Apple の Vision フレームワークで、カメラの映像から顔の位置（画面のどこに顔があるかを示す枠の中心の座標）だけを検出し、キャラクターを左右・上下に動かすために使います。顔の形・目や口などの特徴点・表情・顔の画像は取得せず、ARKit や TrueDepth カメラの顔データも使いません。顔認証や個人の識別にも使いません。</p>
+  <p>検出した顔の位置は、ゲームを動かすために端末のメモリの中で一瞬だけ使い、すぐに捨てます。端末にも外部にも保存せず、開発者を含む第三者（広告会社を含む）と共有したり、送信したりすることはありません。カメラを止めた時点、またはアプリを閉じた時点で、メモリからも消えます。端末に保存するのは、最初の設定で決める「顔を動かす向き（左右のどちらか）」の設定だけで、これは顔データではありません。</p>
+
   <h2>広告（Google AdMob）</h2>
   <p>コインを補充するためのリワード広告に、Google AdMob を使っています。AdMob は、広告の配信と効果の測定のために、広告識別子などの端末の情報や、広告の表示・操作の情報を収集することがあります。詳しくは <a href="https://policies.google.com/privacy" rel="noopener">Google のプライバシーポリシー</a> をご覧ください。トラッキングの許可を求められた場合は、許可しなくてもゲームは遊べます。</p>
 
@@ -45,6 +49,10 @@
 
   <h2>Camera</h2>
   <p>FaceMission uses the front camera to detect the position of your face and hand to control the game. All detection happens on your device. Camera images are never saved or sent anywhere. The camera feed is not shown on screen; only a hand shape drawn from the detected skeleton is displayed.</p>
+
+  <h2>Face Data</h2>
+  <p>FaceMission uses Apple's Vision framework to detect only the position of your face in the camera image (the center point of the face's bounding box) and uses it to move the character. The app does not collect face shape, facial landmarks, expressions or face images, and does not use ARKit or TrueDepth face data. Face data is not used for authentication or to identify anyone.</p>
+  <p>The detected face position is used only in the device's memory, for each frame, to control the game, and is discarded immediately. It is never stored on the device or anywhere else, and is never shared with or sent to the developer or any third party, including advertising providers. It is removed from memory as soon as the camera stops or the app is closed. The only thing saved on the device is the direction setting chosen during setup (left or right), which is not face data.</p>
 
   <h2>Advertising (Google AdMob)</h2>
   <p>FaceMission shows rewarded ads through Google AdMob to refill coins. AdMob may collect device information such as the advertising identifier, along with ad impression and interaction data, to deliver and measure ads. See the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a> for details. If you are asked for tracking permission, you can still play the game without allowing it.</p>
